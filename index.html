@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress Delivery - Order Food Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🍔</span>
+                <span class="logo-text">FoodExpress</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link" onclick="showPage('home'); return false;">Home</a>
+                <a href="#" class="nav-link" onclick="showPage('restaurants'); return false;">Restaurants</a>
+                <a href="#" class="nav-link" onclick="showPage('cart'); return false;">
+                    Cart <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Delicious Food Delivered to Your Door</h1>
+                <p class="hero-subtitle">Order from your favorite restaurants and enjoy fresh meals at home</p>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search for restaurants or food items..." class="search-input">
+                    <button class="btn btn-primary" onclick="searchRestaurants()">Search</button>
+                </div>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" onclick="showPage('restaurants')">Order Now</button>
+                    <button class="btn btn-secondary btn-large" onclick="showPage('restaurants')">View Menu</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Cuisines -->
+        <section class="cuisines-section">
+            <h2 class="section-title">Popular Cuisines</h2>
+            <div class="cuisines-grid" id="cuisinesGrid"></div>
+        </section>
+
+        <!-- Featured Restaurants -->
+        <section class="featured-section">
+            <h2 class="section-title">Featured Restaurants</h2>
+            <div class="restaurants-carousel" id="featuredRestaurants"></div>
+        </section>
+    </div>
+
+    <!-- Restaurant Listing Page -->
+    <div id="restaurantsPage" class="page">
+        <div class="page-container">
+            <div class="restaurants-header">
+                <h1>All Restaurants</h1>
+                <div class="view-controls">
+                    <button class="btn btn-secondary btn-small" onclick="toggleView('grid')" id="gridViewBtn">Grid</button>
+                    <button class="btn btn-secondary btn-small" onclick="toggleView('list')" id="listViewBtn">List</button>
+                </div>
+            </div>
+            
+            <div class="restaurants-content">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <h3>Filters</h3>
+                    
+                    <div class="filter-group">
+                        <h4>Cuisine Type</h4>
+                        <div id="cuisineFilters"></div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <label><input type="checkbox" value="$" onchange="applyFilters()"> $ (Budget)</label>
+                        <label><input type="checkbox" value="$$" onchange="applyFilters()"> $$ (Moderate)</label>
+                        <label><input type="checkbox" value="$$$" onchange="applyFilters()"> $$$ (Premium)</label>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Rating</h4>
+                        <label><input type="checkbox" value="4.5" onchange="applyFilters()"> 4.5+ Stars</label>
+                        <label><input type="checkbox" value="4.0" onchange="applyFilters()"> 4.0+ Stars</label>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Sort By</h4>
+                        <select id="sortSelect" onchange="applyFilters()" class="form-control">
+                            <option value="popular">Popular</option>
+                            <option value="rating">Rating</option>
+                            <option value="delivery">Delivery Time</option>
+                            <option value="price">Price</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-full-width" onclick="resetFilters()">Reset Filters</button>
+                </aside>
+                
+                <!-- Restaurant Grid/List -->
+                <div class="restaurants-main">
+                    <div id="restaurantsGrid" class="restaurants-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Restaurant Menu Page -->
+    <div id="menuPage" class="page">
+        <div class="page-container">
+            <button class="btn btn-secondary" onclick="showPage('restaurants')" style="margin-bottom: 20px;">← Back to Restaurants</button>
+            
+            <div class="restaurant-header" id="restaurantHeader"></div>
+            
+            <div class="menu-content">
+                <div class="menu-main">
+                    <div class="menu-categories">
+                        <button class="category-btn active" onclick="filterMenuCategory('all')">All</button>
+                        <button class="category-btn" onclick="filterMenuCategory('Starters')">Starters</button>
+                        <button class="category-btn" onclick="filterMenuCategory('Main Course')">Main Course</button>
+                        <button class="category-btn" onclick="filterMenuCategory('Desserts')">Desserts</button>
+                        <button class="category-btn" onclick="filterMenuCategory('Beverages')">Beverages</button>
+                        <button class="category-btn" onclick="filterMenuCategory('Breads')">Breads</button>
+                    </div>
+                    
+                    <div id="menuItems" class="menu-items"></div>
+                </div>
+                
+                <!-- Cart Sidebar -->
+                <aside class="cart-sidebar" id="cartSidebar">
+                    <h3>Your Cart</h3>
+                    <div id="cartItems" class="cart-items-list"></div>
+                    <div class="cart-summary" id="cartSummary"></div>
+                    <button class="btn btn-primary btn-full-width" onclick="showPage('cart')" id="checkoutBtn" disabled>Proceed to Checkout</button>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart & Checkout Page -->
+    <div id="cartPage" class="page">
+        <div class="page-container">
+            <h1>Cart &amp; Checkout</h1>
+            
+            <div class="checkout-content">
+                <div class="checkout-main">
+                    <!-- Cart Items -->
+                    <div class="card">
+                        <div class="card__header">
+                            <h2>Your Order</h2>
+                        </div>
+                        <div class="card__body">
+                            <div id="checkoutCartItems"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Coupon Code -->
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="card__body">
+                            <h3>Apply Coupon</h3>
+                            <div class="coupon-section">
+                                <input type="text" id="couponCode" placeholder="Enter coupon code" class="form-control" style="flex: 1;">
+                                <button class="btn btn-secondary" onclick="applyCoupon()">Apply</button>
+                            </div>
+                            <p id="couponMessage" class="coupon-message"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Delivery Details -->
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="card__header">
+                            <h2>Delivery Details</h2>
+                        </div>
+                        <div class="card__body">
+                            <form id="deliveryForm">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name *</label>
+                                    <input type="text" id="customerName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone Number *</label>
+                                    <input type="tel" id="customerPhone" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Address Line 1 *</label>
+                                    <input type="text" id="addressLine1" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Address Line 2</label>
+                                    <input type="text" id="addressLine2" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">City *</label>
+                                    <input type="text" id="city" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Pincode *</label>
+                                    <input type="text" id="pincode" class="form-control" required>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Method -->
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="card__header">
+                            <h2>Payment Method</h2>
+                        </div>
+                        <div class="card__body">
+                            <div class="payment-methods">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="cod" checked>
+                                    <span>💵 Cash on Delivery</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="card">
+                                    <span>💳 Credit/Debit Card</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="upi">
+                                    <span>📱 UPI</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Order Summary Sidebar -->
+                <aside class="order-summary">
+                    <div class="card">
+                        <div class="card__header">
+                            <h2>Order Summary</h2>
+                        </div>
+                        <div class="card__body">
+                            <div id="orderSummaryDetails"></div>
+                            <button class="btn btn-primary btn-full-width btn-large" onclick="placeOrder()">Place Order</button>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Page -->
+    <div id="confirmationPage" class="page">
+        <div class="confirmation-container">
+            <div class="confirmation-card">
+                <div class="success-icon">✓</div>
+                <h1>Order Placed Successfully!</h1>
+                <p class="order-id">Order ID: <span id="orderIdDisplay"></span></p>
+                <p class="delivery-time">Estimated Delivery: <span id="deliveryTimeDisplay"></span></p>
+                
+                <div class="order-details" id="confirmationOrderDetails"></div>
+                
+                <div class="confirmation-actions">
+                    <button class="btn btn-primary btn-large" onclick="trackOrder()">Track Order</button>
+                    <button class="btn btn-secondary btn-large" onclick="showPage('home'); resetCart();">Return to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

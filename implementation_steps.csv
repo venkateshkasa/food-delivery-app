@@ -1,0 +1,11 @@
+Step,Technology/Tool,Key Files Created,Estimated Time
+1. Environment Setup,"JDK 11+, Tomcat 9+, MySQL 8+, IDE",N/A - Installation,30 min
+2. Database Creation,MySQL Workbench,schema.sql,10 min
+3. Project Structure,Maven/Gradle or Manual,"Directory structure, pom.xml",15 min
+4. Model Layer,Java POJOs,Student.java,15 min
+5. DAO Layer,JDBC with PreparedStatement,StudentDAO.java,30 min
+6. Controller Layer,HttpServlet with annotations,StudentServlet.java,45 min
+7. Frontend (HTML/CSS),"HTML5, CSS3","index.html, style.css",30 min
+8. JavaScript Integration,Fetch API / AJAX,script.js,20 min
+9. Configuration,"web.xml, DB connection properties","web.xml, db.properties",15 min
+10. Testing & Deployment,"Postman, Browser DevTools",WAR file,30 min

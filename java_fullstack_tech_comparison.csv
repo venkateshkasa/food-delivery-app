@@ -1,0 +1,6 @@
+Technology,Purpose,Complexity,Best For,Learning Curve
+Java Servlets,Backend logic & request handling,Medium,Traditional web apps,Moderate
+Spring Boot,Rapid REST API development,Low,Modern REST APIs,Easy
+JSP (JavaServer Pages),Dynamic HTML generation,Low,Server-side rendering,Easy
+JDBC,Database connectivity,Medium,Direct SQL operations,Easy
+JPA/Hibernate,Object-Relational Mapping,High,Complex data models,Steep
